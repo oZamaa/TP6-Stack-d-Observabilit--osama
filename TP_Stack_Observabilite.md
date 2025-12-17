@@ -45,9 +45,9 @@ L'objectif est de monitorer l'application complète et diagnostiquer des inciden
 **Q1.** Citez les 3 piliers de l'observabilité et donnez un exemple d'outil pour chacun.
 
 Votre réponse :
-- Pilier 1 : _________________________ → Outil : _________________________
-- Pilier 2 : _________________________ → Outil : _________________________
-- Pilier 3 : _________________________ → Outil : _________________________
+- Pilier 1 : ___Métriques______________________ → Outil : ______Prometheus___________________
+- Pilier 2 : ___Logs______________________ → Outil : _______Kibana__________________
+- Pilier 3 : ___Traces______________________ → Outil : ________Jaeger_________________
 
 ---
 
@@ -68,8 +68,8 @@ ________________________________________________________________________
 |-------------|-------------------------------|
 | Analyser pourquoi une requête met 5 secondes | _________ |
 | Voir le taux de requêtes HTTP par seconde | _________ |
-| Chercher les erreurs 500 dans les logs | _________ |
-| Identifier quel microservice cause la latence | _________ |
+| Chercher les erreurs 500 dans les logs | ___Kibana______ |
+| Identifier quel microservice cause la latence | ___Prometheus______ |
 
 ---
 
@@ -160,9 +160,9 @@ GRAFANA_ADMIN_PASSWORD=admin
 
 **Q6.** Ces valeurs sont-elles adaptées pour un environnement de production ?
 
-Votre réponse : ☐ Oui ☐ Non
+Votre réponse : ☐ Oui X Non
 
-Si non, pourquoi ? ___________________________________________________________
+Si non, pourquoi ? ________Probleme de sécurité___________________________________________________
 
 ---
 
@@ -223,7 +223,7 @@ ________________________________________________________________________
 
 ## ✅ Checkpoint 1
 
-- ☐ Tous les conteneurs démarrés
+- X Tous les conteneurs démarrés
 - ☐ Accès aux 6 interfaces web validé
 - ☐ Questions Q1 à Q10 répondues
 

@@ -17,6 +17,7 @@ from prometheus_client import Counter, Gauge
 from jaeger_client import Config as JaegerConfig
 import opentracing
 from opentracing.ext import tags as ot_tags
+from sqlalchemy import text
 
 from config import Config
 from models import db, Product
@@ -221,7 +222,7 @@ def health_check():
     # Vérifier la connexion à la base de données
     try:
         with opentracing.tracer.start_active_span('db_health_check'):
-            db.session.execute(db.text('SELECT 1'))
+            db.session.execute(text('SELECT 1'))
             health_status['database'] = 'connected'
             
             # Métriques du pool de connexions (compatible SQLAlchemy 2.0)

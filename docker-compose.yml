@@ -66,7 +66,7 @@ services:
     environment:
       PORT: 5000
       HOST: 0.0.0.0
-      DATABASE_URL: postgresql://user:pass@database:5432/products
+      DATABASE_URL: postgresql://user2:pass2@database:5432/products
       JAEGER_AGENT_HOST: jaeger
       JAEGER_AGENT_PORT: 6831
       JAEGER_SERVICE_NAME: backend-service
@@ -112,7 +112,13 @@ services:
       jaeger:
         condition: service_started
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => { process.exit(r.statusCode === 200 ? 0 : 1); })"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "require('http').get('http://localhost:3000/health', (r) => { process.exit(r.statusCode === 200 ? 0 : 1); })",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -143,7 +149,8 @@ services:
     volumes:
       - esdata:/usr/share/elasticsearch/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      test:
+        ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -228,12 +235,12 @@ services:
     ports:
       - "9091:9090"
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--storage.tsdb.retention.time=30d'
-      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
-      - '--web.console.templates=/usr/share/prometheus/consoles'
-      - '--web.enable-lifecycle'
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.console.libraries=/usr/share/prometheus/console_libraries"
+      - "--web.console.templates=/usr/share/prometheus/consoles"
+      - "--web.enable-lifecycle"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
@@ -243,7 +250,15 @@ services:
       - postgres-exporter
       - elasticsearch-exporter
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:9090/-/healthy",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -279,7 +294,15 @@ services:
       prometheus:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:3000/api/health",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -300,20 +323,28 @@ services:
     networks:
       - monitoring
     ports:
-      - "5775:5775/udp"    # Agent - accept zipkin.thrift over compact thrift
-      - "6831:6831/udp"    # Agent - accept jaeger.thrift over compact thrift
-      - "6832:6832/udp"    # Agent - accept jaeger.thrift over binary thrift
-      - "5778:5778"        # Agent - serve configs
-      - "16686:16686"      # Query - serve frontend
-      - "14268:14268"      # Collector - accept jaeger.thrift
-      - "14250:14250"      # Collector - accept model.proto
-      - "9411:9411"        # Collector - Zipkin compatible endpoint
+      - "5775:5775/udp" # Agent - accept zipkin.thrift over compact thrift
+      - "6831:6831/udp" # Agent - accept jaeger.thrift over compact thrift
+      - "6832:6832/udp" # Agent - accept jaeger.thrift over binary thrift
+      - "5778:5778" # Agent - serve configs
+      - "16686:16686" # Query - serve frontend
+      - "14268:14268" # Collector - accept jaeger.thrift
+      - "14250:14250" # Collector - accept model.proto
+      - "9411:9411" # Collector - Zipkin compatible endpoint
     environment:
       - COLLECTOR_ZIPKIN_HOST_PORT=:9411
       - COLLECTOR_OTLP_ENABLED=true
       - LOG_LEVEL=info
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:16686/"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:16686/",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -340,7 +371,15 @@ services:
       database:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9187/metrics"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:9187/metrics",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -362,16 +401,24 @@ services:
     ports:
       - "9114:9114"
     command:
-      - '--es.uri=http://elasticsearch:9200'
-      - '--es.all'
-      - '--es.indices'
-      - '--es.shards'
-      - '--es.timeout=30s'
+      - "--es.uri=http://elasticsearch:9200"
+      - "--es.all"
+      - "--es.indices"
+      - "--es.shards"
+      - "--es.timeout=30s"
     depends_on:
       elasticsearch:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9114/metrics"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:9114/metrics",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
